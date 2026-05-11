@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BULLBEARS - Cosmic Battle on Solana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* سأضع لك أهم التنسيقات لضمان عملها على الهاتف */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff2cdf;
+            --dark-bg: #050218;
+            --text-primary: #ffffff;
+        }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* تأثير الخلفية الفضائية */
+        .cosmic-bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #050218 100%);
+            z-index: -3;
+        }
+        
+        /* النجوم المتحركة */
+        .stars {
+            position: fixed;
+            inset: 0;
+            background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+            z-index: -2;
+            opacity: 0.3;
+            animation: moveStars 100s linear infinite;
+        }
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: 1000px 1000px; }
+        }
+
+        /* الهيدر */
+        .navbar {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 2, 24, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .logo-img {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* قسم الهيرو (الواجهة الرئيسية) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-logo-container {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .main-logo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 4px solid var(--neon-pink);
+            box-shadow: 0 0 50px rgba(255, 44, 223, 0.5);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* الأزرار */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .btn-buy {
+            background: linear-gradient(45deg, var(--neon-pink), #9d4edd);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 44, 223, 0.4);
+        }
+
+        .btn-chart {
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        /* عنوان العقد */
+        .ca-box {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px dashed var(--neon-cyan);
+            font-family: monospace;
+            cursor: pointer;
+        }
+
+        /* التيكر (الشريط المتحرك) */
+        .ticker {
+            width: 100%;
+            background: rgba(157, 78, 221, 0.1);
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-y: 1px solid var(--neon-cyan);
+        }
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 20s linear infinite;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-cyan);
+            font-weight: bold;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cosmic-bg"></div>
+    <div class="stars"></div>
+
+    <nav class="navbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="https://i.imgur.com/vlDJn1u.jpeg" class="logo-img">
+            <span style="font-family: 'Orbitron'; font-weight: 900; letter-spacing: 2px;">BULLBEARS</span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="main-logo-container">
+            <img src="https://i.imgur.com/vlDJn1u.jpeg" class="main-logo">
+        </div>
+        <h1>BULL BEARS</h1>
+        <p style="color: #b8a9d9; max-width: 500px;">Where Bulls and Bears collide in the cosmic arena of Solana. The battle for the moon begins now!</p>
+        
+        <div class="btn-group">
+            <a href="https://jup.ag/swap/SOL-DwuxEDK8mSNbZS4ckjsrwtipNi5op1h6q77oS6MWTWn2" class="btn btn-buy">Buy on Jupiter</a>
+            <a href="https://dexscreener.com/solana/DwuxEDK8mSNbZS4ckjsrwtipNi5op1h6q77oS6MWTWn2" class="btn btn-chart">View Chart</a>
+        </div>
+
+        <div class="ca-box" onclick="copyCA()">
+            <span style="color: var(--neon-cyan); display: block; font-size: 0.7rem; margin-bottom: 5px;">CONTRACT ADDRESS:</span>
+            <span id="caText">DwuxEDK8mSNbZS4ckjsrwtipNi5op1h6q77oS6MWTWn2</span>
+        </div>
+    </section>
+
+    <div class="ticker">
+        <div class="ticker-content">
+            🐂 BULLS CHARGING --- 🐻 BEARS ROARING --- 🚀 TO THE MOON --- 💎 DIAMOND HANDS --- ⚡ SOLANA POWERED ---
+        </div>
+    </div>
+
+    <script>
+        function copyCA() {
+            const text = document.getElementById('caText').innerText;
+            navigator.clipboard.writeText(text);
+            alert("Contract Copied! 🚀");
+        }
+
+        // إضافة تأثير الشهب برمجياً
+        function createStar() {
+            const star = document.createElement('div');
+            star.style.position = 'fixed';
+            star.style.width = '2px';
+            star.style.height = '2px';
+            star.style.background = 'white';
+            star.style.top = Math.random() * 50 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.boxShadow = '0 0 10px white';
+            star.style.zIndex = '-1';
+            star.style.transition = 'all 1s linear';
+            document.body.appendChild(star);
+            
+            setTimeout(() => {
+                star.style.transform = 'translate(200px, 200px)';
+                star.style.opacity = '0';
+            }, 10);
+            setTimeout(() => star.remove(), 1000);
+        }
+        setInterval(createStar, 2000);
+    </script>
+</body>
+</html>
